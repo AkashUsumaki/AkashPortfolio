@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* PREMIUM DARK BLUE + VIOLET */
+body{
+    background: linear-gradient(135deg, #0a0f2c, #1a1f4d, #2b2f77, #4b2c83);
+    background-size:400% 400%;
+    animation:gradientFlow 12s ease infinite;
+    color:#e6ecff;
+}
+
+@keyframes gradientFlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(10,15,44,0.6);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:bold;
+    color:#ffffff;
+}
+#home h1{
+
+}
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#cfd6ff;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#7fdfff;
+    text-shadow:0 0 10px #7fdfff;
+}
+
+/* SECTIONS */
+section{
+    min-height:100vh;
+    padding:90px 20px 60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* HOME */
+#home{
+    padding-top:110px;
+}
+
+.profile-img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    border:3px solid #7fdfff;
+    margin-bottom:20px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{transform:translateY(-12px);}
+}
+
+h1{
+    font-size:2.8rem;
+    color:#ffffff;
+}
+
+h2{
+    margin:10px 0;
+    color:#9fb3ff;
+    font-weight:400;
+}
+
+p{
+    max-width:550px;
+    margin-top:10px;
+    color:#cfd6ff;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#6a8cff,#9b6dff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px rgba(155,109,255,0.6);
+}
+
+/* ABOUT */
+.section-title{
+    font-size:2.2rem;
+    margin-bottom:20px;
+    color:#ffffff;
+}
+
+/* CARDS */
+.about-cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.card{
+    width:250px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 20px rgba(123,104,238,0.4);
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:#9fb3ff;
+}
+
+.card p{
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .nav-links{
+        gap:15px;
+        font-size:14px;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+
+    .profile-img{
+        width:100px;
+        height:100px;
+    }
+}
+
+
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: radial-gradient(circle at top, #0b0f2a, #050816);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== SECTION ===== */
+.skills{
+    min-height:100vh;
+    padding:100px 50px;
+    text-align:center;
+}
+
+.skills h1{
+    font-size:42px;
+    background: linear-gradient(90deg,#4facfe,#a855f7);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.skills p{
+    margin-top:10px;
+    color:#aaa;
+}
+
+/* ===== TREE CONTAINER ===== */
+.tree{
+    margin-top:80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+}
+
+/* ===== ROOT CIRCLES ===== */
+.root{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:18px;
+    position:relative;
+    z-index:2;
+}
+
+.mern{
+    background: radial-gradient(circle,#0ff,#003);
+    box-shadow:0 0 40px #00eaff;
+}
+
+.aiml{
+    background: radial-gradient(circle,#c084fc,#2a003f);
+    box-shadow:0 0 40px #a855f7;
+}
+
+/* ===== BRANCHES ===== */
+.branch{
+    position:absolute;
+    width:2px;
+    height:200px;
+    background:linear-gradient(#00eaff,#a855f7);
+    animation:grow 2s ease forwards;
+}
+
+@keyframes grow{
+    from{height:0;}
+    to{height:200px;}
+}
+
+/* ===== SKILL BOX ===== */
+.skill-box{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:12px 20px;
+    border-radius:12px;
+    margin:10px 0;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.skill-box:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 15px #4facfe;
+}
+
+/* ===== LEFT & RIGHT COLUMNS ===== */
+.left, .right{
+    width:30%;
+}
+
+.center{
+    width:40%;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+}
+
+/* ===== ANIMATION FLOAT ===== */
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+.root{
+    animation:float 4s ease-in-out infinite;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .tree{
+        flex-direction:column;
+    }
+    .left,.right,.center{
+        width:100%;
+        text-align:center;
+    }
+}
+
+
+
+/* ===== PROJECT SECTION ===== */
+.projects{
+    padding:100px 50px;
+    text-align:center;
+    background: radial-gradient(circle at top, #0b0f2a, #050816);
+}
+
+.projects h1{
+    font-size:40px;
+    background: linear-gradient(90deg,#4facfe,#a855f7);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    color:#aaa;
+    margin-top:10px;
+}
+
+/* ===== GRID ===== */
+.projects-container{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* ===== CARD ===== */
+.project-card{
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius:16px;
+    padding:25px;
+    text-align:left;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* GLOW EFFECT */
+.project-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(120deg,transparent,#4facfe,#a855f7,transparent);
+    opacity:0;
+    transition:0.5s;
+}
+
+.project-card:hover::before{
+    opacity:0.15;
+}
+
+/* HOVER */
+.project-card:hover{
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px rgba(168,85,247,0.4);
+}
+
+/* TEXT */
+.project-card h2{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.project-card p{
+    font-size:14px;
+    color:#bbb;
+    line-height:1.6;
+}
+
+/* TECH TAGS */
+.tech{
+    margin-top:15px;
+}
+
+.tech span{
+    display:inline-block;
+    margin:5px 5px 0 0;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    background: linear-gradient(90deg,#4facfe,#a855f7);
+    color:white;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.project-card{
+    opacity:0;
+    transform:translateY(50px);
+}
+
+/* ACTIVE */
+.project-card.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:0.6s ease;
+}
+
+
+
+.contact{
+    padding:100px 50px;
+    text-align:center;
+    background: radial-gradient(circle at top, #0b0f2a, #050816);
+}
+
+.contact h1{
+    font-size:40px;
+    background: linear-gradient(90deg,#4facfe,#a855f7);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    color:#aaa;
+    margin-top:10px;
+}
+
+/* ===== GRID ===== */
+.contact-container{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+/* ===== CARD ===== */
+.contact-card{
+    text-decoration:none;
+    color:white;
+    padding:30px 20px;
+    border-radius:16px;
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ICON */
+.contact-card i{
+    font-size:28px;
+    margin-bottom:10px;
+    color:#4facfe;
+}
+
+/* TEXT */
+.contact-card h3{
+    margin-bottom:5px;
+}
+
+.contact-card p{
+    font-size:14px;
+    color:#bbb;
+}
+
+/* GLOW EFFECT */
+.contact-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(120deg,transparent,#4facfe,#a855f7,transparent);
+    opacity:0;
+    transition:0.5s;
+}
+
+.contact-card:hover::before{
+    opacity:0.15;
+}
+
+/* HOVER */
+.contact-card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 25px rgba(79,172,254,0.5);
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.contact-card{
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.contact-card.show{
+    opacity:1;
+    transform:translateY(0);
+    transition:0.6s ease;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    text-align:center;
+    padding:20px;
+    background:#050816;
+    color:#aaa;
+    border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.footer p{
+    font-size:14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <div class="logo">AKASH K</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+    <img src="akash.png" class="profile-img">
+    <h1 style=" font-size:42px;
+    background: linear-gradient(90deg,#4facfe,#a855f7);
+    -webkit-background-clip:text;
+    color:transparent;">AKASH K</h1>
+    <h2>Full Stack Developer & AI/ML Enthusiast</h2>
+    <p>
+        Building modern web apps and intelligent solutions with real-world impact.
+    </p>
+    <button class="btn"><a href="#projects">View My Work</a></button>
+    <button class="btn"><a href="resume.jpg"></a>View Resume</button>
+    <button class="btn"><a href="#contact">Hire Me</a></button>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <h1 class="section-title">About Me</h1>
+
+```
+<p>
+    MERN & AI/ML developer focused on scalable solutions and strong problem-solving skills.
+</p>
+
+<div class="about-cards">
+
+    <div class="card">
+        <h3>Projects</h3>
+        <p>Built multiple full-stack applications using MERN stack with real-world use cases.</p>
+    </div>
+
+    <div class="card">
+        <h3>Problem Solving</h3>
+        <p>Strong logical thinking with focus on algorithms and efficient solutions.</p>
+    </div>
+
+    <div class="card">
+        <h3>Focus</h3>
+        <p>Dedicated to mastering Full Stack Development and AI technologies.</p>
+    </div>
+
+</div>
+```
+
+</section>
+
+
+<section class="skills" id="skills">
+
+<h1>Skills That Power My Vision</h1>
+<p>MERN Stack + AI/ML — Two domains, one goal</p>
+
+<div class="tree">
+
+    <!-- LEFT SIDE (MERN) -->
+    <div class="left">
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">React</div>
+        <div class="skill-box">Node.js</div>
+        <div class="skill-box">Express</div>
+        <div class="skill-box">MongoDB</div>
+        <div class="skill-box">MySQL</div>
+        <div class="skill-box">Git</div>
+        <div class="skill-box">GitHub</div>
+    </div>
+
+    <!-- CENTER ROOT -->
+    <div class="center">
+        <div class="root mern">&lt;/&gt;<br>MERN</div>
+        <div class="root aiml">AI<br>ML</div>
+    </div>
+
+    <!-- RIGHT SIDE (AI/ML) -->
+    <div class="right">
+        <div class="skill-box">Python</div>
+        <div class="skill-box">Java</div>
+        <div class="skill-box">C</div>
+        <div class="skill-box">NumPy</div>
+        <div class="skill-box">Pandas</div>
+        <div class="skill-box">Machine Learning</div>
+        <div class="skill-box">Deep Learning</div>
+        <div class="skill-box">Prompt Engineering</div>
+        <div class="skill-box">AI Tools</div>
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- ===== PROJECTS SECTION ===== -->
+<section class="projects" id="projects">
+
+    <h1>My Projects</h1>
+    <p class="subtitle">Building impactful solutions with MERN & AI</p>
+
+    <div class="projects-container">
+
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+            <h2>Scholarship & Government Schemes Platform</h2>
+            <p>
+                A smart web platform that helps users find government scholarships 
+                and schemes based on eligibility. It provides guidance on requirements, 
+                documents, and step-by-step application process.
+            </p>
+
+            <div class="tech">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>Express</span>
+                <span>MongoDB</span>
+            </div>
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+            <h2>Multilingual Safe AI Chatbot</h2>
+            <p>
+                An AI chatbot designed for children that supports multiple languages 
+                and ensures safe responses by filtering 18+ content. Built for 
+                learning, guidance, and safe interaction.
+            </p>
+
+            <div class="tech">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>AI/ML</span>
+                <span>API</span>
+            </div>
+        </div>
+
+        <!-- PROJECT 3 -->
+        <div class="project-card">
+            <h2>Modern Portfolio Website</h2>
+            <p>
+                A fully responsive and visually appealing portfolio website built 
+                for showcasing skills, projects, and personal branding with smooth 
+                animations and modern UI design.
+            </p>
+
+            <div class="tech">
+                <span>React</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>UI/UX</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<section class="contact" id="contact">
+
+    <h1>Contact Me</h1>
+    <p class="subtitle">Let’s connect and build something amazing</p>
+
+    <div class="contact-container">
+
+        <!-- PHONE -->
+        <a href="tel:+918610213770" class="contact-card">
+            <i class="fas fa-phone"></i>
+            <h3>Phone</h3>
+            <p>+91 8610213770</p>
+        </a>
+
+        <!-- EMAIL -->
+        <a href="mailto:akashan54321@gmail.com" class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email</h3>
+            <p>akashan54321@gmail.com</p>
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://www.linkedin.com/in/akashkasiit" target="_blank" class="contact-card">
+            <i class="fab fa-linkedin"></i>
+            <h3>LinkedIn</h3>
+            <p>akashkasiit</p>
+        </a>
+
+        <!-- GITHUB -->
+        <a href="https://github.com/AkashUsumaki" target="_blank" class="contact-card">
+            <i class="fab fa-github"></i>
+            <h3>GitHub</h3>
+            <p>AkashUsumaki</p>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+   <center> <p>© 2026 AKASH K | Built with MERN & AI Passion</p>  </center>
+</footer>
+
+
+
+
+<script>
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 300;
+        const height = sec.offsetHeight;
+
+        if(top >= offset && top < offset + height){
+            sec.classList.add("show");
+        }
+    });
+});
+
+
+
+const boxes = document.querySelectorAll(".skill-box");
+
+window.addEventListener("scroll", () => {
+    boxes.forEach(box => {
+        const top = box.getBoundingClientRect().top;
+        if(top < window.innerHeight - 50){
+            box.style.opacity = 1;
+            box.style.transform = "translateY(0)";
+        }
+    });
+});
+
+/* INITIAL STATE */
+boxes.forEach(box=>{
+    box.style.opacity = 0;
+    box.style.transform = "translateY(40px)";
+    box.style.transition = "0.6s ease";
+});
+
+
+/* ===== SCROLL REVEAL ===== */
+const cards = document.querySelectorAll(".project-card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 80){
+            card.classList.add("show");
+        }
+    });
+});
+
+
+
+/* ===== SCROLL REVEAL ===== */
+const contactCards = document.querySelectorAll(".contact-card");
+
+window.addEventListener("scroll", () => {
+    contactCards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 80){
+            card.classList.add("show");
+        }
+    });
+});
+</script>
+
+
+
+</body>
+</html>
